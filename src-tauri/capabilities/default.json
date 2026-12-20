@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capability untuk semua window AuraLane",
+  "windows": [
+    "wallpaper",
+    "notch",
+    "dock",
+    "settings",
+    "mission-control"
+  ],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:window:default",
+    "global-shortcut:default",
+    "autostart:default",
+    "shell:default"
+  ]
+}

@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/*
+ * AuraLane Design Tokens
+ * Default palette: Reze Sunflower (Golden Hour)
+ * Seluruh warna bisa dioverride per-komponen & disimpan di config.json
+ */
+:root {
+  /* Core Palette — Reze Sunflower */
+  --aura-accent: #f2c14e;
+  --aura-accent-secondary: #d9a026;
+  --aura-surface: #1f1b18;
+  --aura-surface-rgb: 31, 27, 24;
+  --aura-border-muted: #4a3f32;
+  --aura-text: #f4efe2;
+  --aura-text-muted: #8b9690;
+  --aura-danger: #e06c55;
+  --aura-success: #79b896;
+
+  /* Stealth & Glass controls */
+  --aura-glass-alpha: 0.78;
+  --aura-blur: 14px;
+  --aura-radius: 16px;
+  --aura-border-alpha: 0.36;
+
+  /* Per-component overrides (mewarisi token utama jika belum diubah) */
+  --notch-bg: rgba(var(--aura-surface-rgb), var(--aura-glass-alpha));
+  --notch-border: rgba(242, 193, 78, var(--aura-border-alpha));
+  --notch-accent: var(--aura-accent);
+  --notch-text: var(--aura-text);
+
+  --dock-bg: rgba(var(--aura-surface-rgb), var(--aura-glass-alpha));
+  --dock-border: rgba(242, 193, 78, var(--aura-border-alpha));
+  --dock-accent: var(--aura-accent);
+
+  --control-bg: rgba(var(--aura-surface-rgb), 0.86);
+  --control-border: rgba(242, 193, 78, 0.28);
+
+  --settings-bg: #171412;
+  --settings-panel: #211c18;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+  --font-display: 'Cinzel', Georgia, serif;
+}
+
+/* Mode hemat daya / ASUS X415MA: matikan blur berat agar GPU & baterai lega */
+.eco-mode {
+  --aura-blur: 0px;
+  --aura-glass-alpha: 0.94;
+}
+
+.eco-mode .aura-glass {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Stealth mode helper: hampir tak terlihat saat idle */
+.stealth-surface {
+  opacity: 0.35;
+  transition: opacity 200ms ease;
+}
+
+.stealth-surface:hover {
+  opacity: 1;
+}
+
+/* Base rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--aura-text);
+  background: transparent;
+}
+
+.aura-glass {
+  backdrop-filter: blur(var(--aura-blur)) saturate(1.15);
+  -webkit-backdrop-filter: blur(var(--aura-blur)) saturate(1.15);
+}
+
+/* Subtle custom scrollbar untuk panel Settings */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 150, 144, 0.3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 193, 78, 0.5);
+}

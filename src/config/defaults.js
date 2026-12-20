@@ -1,0 +1,145 @@
+export const WORKSPACE_LABELS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+
+export const RESERVED_FLOW_LAUNCHER_SHORTCUT = 'Alt+Space';
+
+export const DEFAULT_CONFIG = {
+  version: 1,
+  appName: 'AuraLane',
+  modules: {
+    wallpaper: true,
+    notch: true,
+    dock: true,
+    autoHideTaskbar: true,
+    autoTiling: true,
+    gameGuard: true,
+    missionControl: true,
+    touchpadGestures: false, // Eksperimental Fase 4
+    genie120Hz: false,       // Eksperimental Fase 4
+  },
+  notch: {
+    position: 'top-center',
+    compactWidth: 360,
+    compactHeight: 36,
+    expandedWidth: 520,
+    expandedHeight: 260,
+    topOffset: 8,
+    hoverToExpand: true,
+    stealthMode: false,
+    showWorkspacePills: true,
+    showMediaMini: true,
+    showStatsMini: true,
+    activeWidgets: ['media', 'focus', 'note', 'clipboard', 'stats'],
+  },
+  dock: {
+    iconSize: 46,
+    magnification: 1.38,
+    bottomOffset: 10,
+    autoHide: false,
+    stealthMode: false,
+    showRunningIndicators: true,
+    pinnedApps: [
+      { id: 'explorer', name: 'Explorer', command: 'explorer.exe', icon: 'folder' },
+      { id: 'terminal', name: 'Terminal', command: 'wt.exe', icon: 'terminal' },
+      { id: 'vscode', name: 'VS Code', command: 'code', icon: 'code' },
+      { id: 'browser', name: 'Browser', command: 'msedge.exe', icon: 'globe' },
+      { id: 'flow', name: 'Flow Launcher', command: 'flow-launcher-trigger', icon: 'search' },
+      { id: 'settings', name: 'AuraLane', command: 'auralane:settings', icon: 'settings' },
+    ],
+  },
+  tiling: {
+    enabled: true,
+    algorithm: 'bsp', // 'bsp' | 'dwindle' | 'master-stack'
+    defaultSplitRatio: 0.52,
+    innerGap: 10,
+    outerGap: {
+      top: 56,    // Safe zone untuk Dynamic Notch
+      right: 12,
+      bottom: 76, // Safe zone untuk Liquid Dock
+      left: 12,
+    },
+    activeBorderColor: '#F2C14E',
+    inactiveBorderColor: '#4A3F32',
+    focusFollowsCursor: false,
+    workspaces: WORKSPACE_LABELS.map((displayName, i) => ({
+      id: i + 1,
+      displayName,
+    })),
+  },
+  rules: {
+    pauseOnFullscreen: true,
+    ignoredProcesses: [
+      'VALORANT-Win64-Shipping',
+      'RiotClientServices',
+      'RiotClientUx',
+      'GenshinImpact',
+      'ZenlessZoneZero',
+      'steam',
+      'steamwebhelper',
+      'javaw',
+      'EpicGamesLauncher',
+      'Flow.Launcher',
+      'AuraLane',
+    ],
+    ignoredClasses: [
+      'UnrealWindow',
+      'UnityWndClass',
+      'Shell_TrayWnd',
+      'Progman',
+      'WorkerW',
+    ],
+  },
+  shortcuts: {
+    openSettings: 'Alt+Shift+S',
+    missionControl: 'Alt+Shift+Tab',
+    togglePause: 'Alt+Shift+P',
+    reloadConfig: 'Alt+Shift+R',
+    toggleFloating: 'Alt+Shift+Space',
+    toggleFullscreen: 'Alt+F',
+    toggleTilingDirection: 'Alt+V',
+    closeFocused: 'Alt+Shift+Q',
+    focusLeft: 'Alt+H',
+    focusRight: 'Alt+L',
+    focusUp: 'Alt+K',
+    focusDown: 'Alt+J',
+    moveLeft: 'Alt+Shift+H',
+    moveRight: 'Alt+Shift+L',
+    moveUp: 'Alt+Shift+K',
+    moveDown: 'Alt+Shift+J',
+    swapMonitor: 'Alt+Shift+M',
+  },
+  theme: {
+    presetId: 'reze-sunflower',
+    accent: '#F2C14E',
+    accentSecondary: '#D9A026',
+    surface: '#1F1B18',
+    borderMuted: '#4A3F32',
+    text: '#F4EFE2',
+    textMuted: '#8B9690',
+    glassAlpha: 0.78,
+    blurPx: 14,
+    stealthAlpha: 0.35,
+    overrides: {
+      notchBg: '',
+      notchBorder: '',
+      dockBg: '',
+      dockBorder: '',
+      controlBg: '',
+    },
+  },
+  performance: {
+    ecoMode: 'auto', // 'auto' | 'on' | 'off'
+    ecoBatteryThreshold: 30,
+    statsPollMs: 1500,
+    autoStart: false,
+  },
+  wallpaper: {
+    // Akan disinkronkan dengan konfigurasi AuraTab desktop-tauri
+    dim: 0.15,
+    blur: 0,
+    playbackRate: 1.0,
+    muted: true,
+    particlesEnabled: true,
+    parallaxEnabled: true,
+    audioVisualizer: false,
+  },
+};
